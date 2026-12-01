@@ -1404,7 +1404,21 @@ document.querySelectorAll("[data-link]").forEach(function(a){
              essayai:["var(--ai)","var(--ai-dk)"],
              share1:["var(--s3)","var(--s3-dk)"],
              share2:["var(--s3)","var(--s3-dk)"],
-             cafe:["var(--s3)","var(--s3-dk)"] };
+             cafe:["var(--s3)","var(--s3-dk)"],
+             dec:["#B2302F","#8E1D1D"] };
+
+  /* 신청 서버(웹 앱) 밖에서 받는 과정 — '신청 중인 과정'에 함께 보입니다.
+     until 이 지나면 목록에서 빠집니다(신청 폼 자체는 닫지 않습니다). */
+  var 외부과정 = [
+    {id:"dec", 상태:"접수중", until:"2026-12-07T10:00:00+09:00",
+     일시:"2026. 12. 7.(월) ~ 12. 10.(목)",
+     구분:"12월 특별 강좌 · 서·논술형 평가 핵심교원 기본과정",
+     연수명:"서·논술형 평가 역량 강화 1·2·3단계",
+     형태:"1·2단계 원격 + 3단계 대면",
+     곁들임:"신청 마감 12. 4.(금) 18:00",
+     링크:"https://docs.google.com/forms/d/1dvtJTZPgdMU-hUGLMuWgcOTh5tX8xmnBeeSEpyo6SP0/viewform",
+     버튼:"통합 신청하기"}
+  ];
 
   function 안내상자(icon, head, text, when){
     list.innerHTML = '<div class="applybox"><div class="notice">'
@@ -1456,6 +1470,9 @@ document.querySelectorAll("[data-link]").forEach(function(a){
       }
       열린것.push(all[id]);
     }
+    외부과정.forEach(function(e){
+      if (!e.until || Date.now() <= new Date(e.until).getTime()) 열린것.push(e);
+    });
 
     if (!열린것.length) {
       안내상자("event_busy", "지금 신청 가능한 과정이 없습니다",
@@ -1481,7 +1498,7 @@ document.querySelectorAll("[data-link]").forEach(function(a){
       var 임박 = Number(s.정원) > 0 && typeof s.남은 === "number" &&
                  ((KEYNOTE.자리표시 === true) ||
                   (KEYNOTE.자리표시 === "임박" && s.남은 <= KEYNOTE.임박기준));
-      var 주소 = url + (s.id === "keynote" ? "" : "#" + s.id);   /* # 는 리디렉션에도 안전합니다 */
+      var 주소 = s.링크 || (url + (s.id === "keynote" ? "" : "#" + s.id));   /* # 는 리디렉션에도 안전합니다 */
       var 형태 = s.형태 || "";
       if (묶음별[s.id]) { 형태 = 형태.replace(/^\[[^\]]*\]\s*/, ""); 임박 = false; }   /* 묶음 카드는 공통 정보만, 남은 자리는 분반별이라 숨김 */
 
@@ -1501,7 +1518,7 @@ document.querySelectorAll("[data-link]").forEach(function(a){
                   + 참여버튼(x.id, x.참여방식) + '<span class="ms" style="font-size:18px">arrow_forward</span></a>';
               }).join("") + '</div>'
             : '<a class="obtn" href="' + 주소 + '" target="_blank" rel="noopener">'
-              + '신청하기<span class="ms" style="font-size:18px">arrow_forward</span></a>')
+              + esc(s.버튼 || '신청하기') + '<span class="ms" style="font-size:18px">arrow_forward</span></a>')
         + '</div>';
     });
     list.innerHTML = html + '</div>';
@@ -1595,6 +1612,12 @@ document.querySelectorAll("[data-link]").forEach(function(a){
   var sc = document.createElement("script");
   sc.src = url + (url.indexOf("?") > -1 ? "&" : "?") + "all=1&callback=__all&_=" + Date.now();
   sc.onerror = function(){
+    if (외부과정.some(function(e){ return !e.until || Date.now() <= new Date(e.until).getTime(); })) {
+      목록({});
+      list.insertAdjacentHTML("beforeend", '<p class="sdesc" style="margin-top:12px">다른 과정의 신청 현황은 <a href="' + url
+        + '" target="_blank" rel="noopener" style="color:var(--s1-dk);font-weight:700">신청 페이지</a>에서 확인해 주세요.</p>');
+      return;
+    }
     안내상자("wifi_off", "신청 현황을 불러오지 못했습니다",
       '아래 <a href="' + url + '" target="_blank" rel="noopener" '
       + 'style="color:var(--s1-dk);font-weight:700">신청 페이지</a>에서 직접 확인해 주세요.');
