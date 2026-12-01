@@ -189,15 +189,53 @@ h2{font-size:clamp(23px,3.4vw,30px);font-weight:700;letter-spacing:-.02em}
   background:#fff;color:var(--muted);border:1px solid #D8DCE4;
   border-radius:999px;padding:2px 8px;margin-left:8px}
 
-.deccard{display:block;text-decoration:none;background:linear-gradient(135deg,#C62828,#8E1D1D);
-  color:#fff;border-radius:var(--r);padding:26px 28px;margin-bottom:18px;transition:.16s;
-  box-shadow:0 6px 20px rgba(142,29,29,.24)}
-.deccard:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(142,29,29,.32)}
-.dec-k{font-size:13px;font-weight:700;letter-spacing:.06em;opacity:.92}
-.dec-t{font-size:clamp(19px,3vw,24px);font-weight:700;letter-spacing:-.02em;margin-top:5px}
-.dec-d{font-size:15px;line-height:1.65;margin-top:10px;color:rgba(255,255,255,.93)}
-.dec-m{margin-top:14px;font-size:14.5px;font-weight:700;
-  display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:6px 16px}
+/* ---------- 12월 특별 강좌 ---------- */
+#dec{background:linear-gradient(180deg,#FAF4EE,#F1EFE9);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.decwrap{background:var(--card);border:1px solid #EBD9D3;border-radius:var(--r);
+  overflow:hidden;box-shadow:0 8px 26px rgba(142,29,29,.10)}
+.dechead{background:linear-gradient(135deg,#C62828,#8E1D1D);color:#fff;padding:24px 28px;
+  border-bottom:4px solid #2F8A57}
+.dechead .k{font-size:12.5px;font-weight:700;letter-spacing:.07em;opacity:.92}
+.dechead h3{font-size:clamp(20px,3.2vw,26px);font-weight:700;letter-spacing:-.025em;margin:7px 0 0}
+.dechead p{font-size:15px;line-height:1.6;margin:10px 0 0;color:rgba(255,255,255,.93)}
+.dechead p b{font-variant-numeric:tabular-nums}
+.decbody{padding:24px 28px 26px}
+.decsteps{display:grid;gap:11px}
+.decstep{display:flex;gap:16px;align-items:flex-start;
+  border:1px solid var(--line);border-radius:12px;padding:15px 18px;background:#FCFBF8}
+.decstep .sb{flex:0 0 74px;text-align:center;font-size:13px;font-weight:700;
+  border-radius:9px;padding:9px 0;line-height:1.35}
+.decstep .sb small{display:block;font-size:11px;font-weight:600;opacity:.75}
+.decstep.a .sb{background:var(--s1-lt);color:var(--s1-dk)}
+.decstep.b .sb{background:#FBE2E2;color:#A33131}
+.decstep.c .sb{background:var(--s3-lt);color:var(--s3-dk)}
+.decstep h4{font-size:16.5px;font-weight:700;letter-spacing:-.02em;margin:1px 0 0}
+.decstep .w{font-size:14.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+.decstep .w b{color:var(--ink);font-variant-numeric:tabular-nums}
+.decstep .w .tg{display:inline-block;margin-left:8px;font-size:12.5px;
+  background:#EFEEE9;color:var(--muted);border-radius:999px;padding:2px 10px}
+.dech4{font-size:15.5px;font-weight:700;letter-spacing:-.02em;margin:24px 0 0}
+.dectbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:14.5px}
+.dectbl th,.dectbl td{border:1px solid var(--line);padding:9px 12px;text-align:center}
+.dectbl th{background:#FAF9F6;font-weight:700;font-size:13.5px;color:var(--muted)}
+.dectbl td.l{font-weight:700;background:#FCFBF8}
+.dectbl td.s{text-align:left;color:var(--muted);font-size:13.5px;line-height:1.55}
+.decbt{display:block;text-align:center;text-decoration:none;margin-top:20px;
+  background:linear-gradient(135deg,#C62828,#8E1D1D);color:#fff;border-radius:12px;
+  padding:17px 16px;font-size:17px;font-weight:700;letter-spacing:-.01em;transition:.16s}
+.decbt:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(142,29,29,.3)}
+.decbt .sm{display:block;font-size:13.5px;font-weight:600;opacity:.88;margin-top:4px}
+.decbt.soon{background:#EFEEE9;color:var(--muted);box-shadow:none;cursor:default}
+.decbt.soon:hover{transform:none;box-shadow:none}
+.decnote{font-size:14px;color:var(--muted);line-height:1.75;margin:13px 0 0}
+.decnote a{color:var(--s2-dk);font-weight:600}
+@media(max-width:640px){
+  .dechead,.decbody{padding-left:18px;padding-right:18px}
+  .decstep{flex-direction:column;gap:9px}
+  .decstep .sb{flex:none;width:74px}
+  .dectbl{font-size:13.5px}.dectbl th,.dectbl td{padding:8px 7px}
+}
 /* ---------- apply (embedded form) ---------- */
 .applybox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .applybar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
@@ -572,7 +610,7 @@ footer strong{color:#fff;font-weight:600;display:block;margin-bottom:6px;font-si
 <nav><div class="wrap nav-in">
   <div class="brand">부천 중등 「배움<b>:</b>성장」</div>
   <div class="nav-links">
-    <a href="dec.html" style="color:var(--s3-on);font-weight:600">12월 특별 강좌</a>
+    <a href="#dec" style="color:var(--s3-on);font-weight:600">12월 특별 강좌</a>
     <a href="#keynote">기조강연</a>
     <a href="#apply">신청하기</a>
     <a href="#schedule">연수 일정</a>
@@ -581,7 +619,7 @@ footer strong{color:#fff;font-weight:600;display:block;margin-bottom:6px;font-si
   </div>
 </div></nav>
 
-<a href="dec.html" style="display:block;text-decoration:none;color:#fff;
+<a href="#dec" style="display:block;text-decoration:none;color:#fff;
   background:repeating-linear-gradient(135deg,#C23B3B 0 18px,#B23434 18px 36px);border-bottom:3px solid #2F8A57;
   padding:13px 0;text-align:center;font-size:15.5px;font-weight:600;letter-spacing:-.01em">
   &#127876; 12월 서·논술형 평가 역량 강화 특별 강좌 &nbsp;·&nbsp; 1·2·3단계 운영 &nbsp;·&nbsp; 신청 ~ 12. 4.(금) &nbsp;&rsaquo;
@@ -830,18 +868,75 @@ footer strong{color:#fff;font-weight:600;display:block;margin-bottom:6px;font-si
   </div>
 </section>
 
-<section id="apply" style="padding-top:0">
+<section id="dec" style="padding-top:0">
+  <div class="wrap" style="padding-top:56px">
+    <div class="shead"><span class="tag t-s3">올해 마지막 배움 · 기본과정을 채우다</span><h2>12월 특별 강좌</h2></div>
+    <p class="sdesc">서·논술형 평가 역량 강화 <strong>1·2·3단계를 한 주에 모두</strong> 엽니다.
+      세 단계를 모두 이수하시면 올해 안에 <strong>서·논술형 평가 핵심교원 기본과정(8시간)</strong>이 완료됩니다.
+      올해 「배움:성장」 연수를 처음 신청하시는 선생님도 세 단계를 한 번에 신청하실 수 있습니다.</p>
+
+    <div class="decwrap">
+      <div class="dechead">
+        <div class="k">&#127876; MERRY CHRISTMAS &nbsp;·&nbsp; 서·논술형 평가 핵심교원 기본과정</div>
+        <h3>12월 서·논술형 평가 역량 강화 특별 강좌</h3>
+        <p>신청 2026. 12. 1.(화) ~ <b>12. 4.(금) 18:00</b> &nbsp;·&nbsp; 1·2단계 원격(Zoom), 3단계 대면</p>
+      </div>
+      <div class="decbody">
+        <div class="decsteps">
+          <div class="decstep a">
+            <div class="sb">1단계<small>5차</small></div>
+            <div>
+              <h4>중등 서·논술형 평가의 이해</h4>
+              <div class="w"><b>12. 7.(월) 15:00 ~ 17:00</b><span class="tg">2시간 · 원격</span><br>
+                경기 논술형 평가의 방향, 평가의 목적과 필요성, 수업과 연계한 논술형 평가</div>
+            </div>
+          </div>
+          <div class="decstep b">
+            <div class="sb">2단계<small>5차</small></div>
+            <div>
+              <h4>수업과 연계한 서·논술형 평가 문항 제작</h4>
+              <div class="w"><b>12. 8.(화) 15:00 ~ 17:00</b><span class="tg">2시간 · 원격</span><br>
+                반응 지시어를 활용한 문항 제작, 분석적·총체적 채점기준표 작성과 적용</div>
+            </div>
+          </div>
+          <div class="decstep c">
+            <div class="sb">3단계<small>2차</small></div>
+            <div>
+              <h4>교과별 서·논술형 평가 역량 강화</h4>
+              <div class="w"><b>12. 10.(목) 17:30 ~ 21:10</b><span class="tg">4시간 · 대면</span><br>
+                교과별 평가 실천 사례 발표와 협의, 채점기준표 적용 사례 나눔과 실습<br>
+                장소: 부천교육지원청 (확정 후 개별 안내) · 샌드위치 제공</div>
+            </div>
+          </div>
+        </div>
+        <p class="decnote">※ 원격 연수 Zoom 334 351 7622 / 암호 2026 · 이수는 전 시간 출석을 기준으로 합니다.</p>
+
+        <h4 class="dech4">3단계 분반 편성</h4>
+        <table class="dectbl">
+          <tr><th style="width:26%">분반</th><th>대상 교과</th><th style="width:28%">강사</th></tr>
+          <tr><td class="l">국　어</td><td class="s">국어</td><td>김남경 수석교사</td></tr>
+          <tr><td class="l">수　학</td><td class="s">수학</td><td>양숙자 수석교사</td></tr>
+          <tr><td class="l">영　어</td><td class="s">영어</td><td>김미숙 수석교사</td></tr>
+          <tr><td class="l">과　학</td><td class="s">과학</td><td>최문선 수석교사</td></tr>
+          <tr><td class="l">사회·교과군 통합</td><td class="s">사회·역사·지리·도덕, 음악·미술·체육,<br>제2외국어·한문, 기술·가정·정보, 진로</td><td>정세정 수석교사</td></tr>
+        </table>
+        <p class="decnote">※ 5개 분반을 같은 시간에 운영하며, 분반별 강의실은 신청 마감 후 안내합니다. 신청 인원에 따라 분반이 조정될 수 있습니다.</p>
+
+        <a class="decbt soon" href="#dec" aria-disabled="true">1 · 2 · 3단계 통합 신청하기
+          <span class="sm">신청 주소 준비 중 — 공개되는 대로 이 버튼에서 바로 신청하실 수 있습니다</span></a>
+        <p class="decnote">※ 신청서에서 들으실 단계를 고르고(복수 선택 가능), 3단계를 신청하시면 분반을 함께 선택합니다.<br>
+          ※ 신청 항목: 나이스 개인번호, 학교급, 학교명, 교과군, 직위, 성명, 생년월일, 휴대전화번호<br>
+          ※ 이미 「배움:성장」 서·논술형 평가 연수를 들으신 선생님은 <a href="dec.html">12월 특별 강좌 안내</a>에서 남은 단계만 확인해 신청해 주세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="apply">
   <div class="wrap">
     <div class="shead"><h2>신청 중인 과정</h2></div>
     <p class="sdesc">지금 신청하실 수 있는 과정입니다. 과정마다 따로 신청하며, 듣고 싶은 만큼 고르실 수 있습니다.</p>
-    <a class="deccard" href="[통합신청폼]" target="_blank" rel="noopener">
-      <div class="dec-k">12월 특별 강좌 · 신청 받는 중</div>
-      <div class="dec-t">서·논술형 평가 역량 강화 1 · 2 · 3단계</div>
-      <div class="dec-d">12. 7.(월) 평가의 이해 &nbsp;·&nbsp; 12. 8.(화) 문항 제작 &nbsp;·&nbsp; 12. 10.(목) 교과별 역량 강화<br>
-        세 단계를 모두 이수하시면 서·논술형 평가 핵심교원 기본과정(8시간)이 완료됩니다. 처음 신청하셔도 됩니다.</div>
-      <div class="dec-m">신청 ~ 12. 4.(금) 18:00 &nbsp;&rsaquo;</div>
-    </a>
-    <p class="sdesc" style="margin:-6px 0 22px">이미 참여하신 선생님은 <a href="dec.html" style="color:var(--s2-dk);font-weight:600">12월 특별 강좌 안내</a>에서 남은 단계만 신청하실 수 있습니다.</p>
+    <p class="sdesc" style="margin:-6px 0 22px">12월 서·논술형 평가 역량 강화 1·2·3단계는 <a href="#dec" style="color:#B2302F;font-weight:600">12월 특별 강좌</a>에서 함께 신청하실 수 있습니다.</p>
     <div id="openList"><div class="applybox"><div class="notice"><p>불러오는 중입니다…</p></div></div></div>
     <p class="privacy">신청서에는 나이스 개인번호, 학교급, 학교명, 교과군, 직위, 성명, 생년월일, 휴대전화번호를 적습니다.
       수집한 정보는 연수 대상자 확정, 출석·이수 처리, 나이스 등재 목적에만 사용하며 목적 달성 후 파기합니다.</p>
