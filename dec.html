@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>12월 서·논술형 평가 역량 강화 특별 강좌 — 부천 중등 「배움:성장」</title>
 <meta name="description" content="2026 부천 중등 「배움:성장」 서·논술형 평가 핵심교원 기본과정 1·2·3단계 12월 특별 강좌 — 처음 참여하시는 선생님도 신청 가능. 일정, 분반, 신청 안내">
-<meta name="theme-color" content="#131C31">
+<meta name="theme-color" content="#123426">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
-  --ink:#141A24; --navy:#131C31; --navy-2:#202C46;
-  --paper:#F7F6F2; --card:#FFFFFF; --line:#E2DFD6;
-  --muted:#6E7480; --dim:#9AA0AA;
-  --s1:#7FB13A; --s1-lt:#E6F0DA; --s1-dk:#4C7420;
-  --s2:#4A93D8; --s2-lt:#DFEAF7; --s2-dk:#255E9E;
-  --s3:#DE8843; --s3-lt:#F8E5D5; --s3-dk:#9E5620;
-  --s1-on:#8FC44A; --s2-on:#5FA8E8; --s3-on:#EE9A55;
+  --ink:#1D2420; --navy:#123426; --navy-2:#1E4A37;
+  --paper:#FBF7EF; --card:#FFFFFF; --line:#E9E0CF;
+  --muted:#6B726C; --dim:#9AA29B;
+  --s1:#2F8A57; --s1-lt:#E1F1E6; --s1-dk:#1D5E39;
+  --s2:#C23B3B; --s2-lt:#FBE4E2; --s2-dk:#962A2A;
+  --s3:#C9972E; --s3-lt:#FBF0D6; --s3-dk:#8A6416;
+  --s1-on:#7FD19D; --s2-on:#F08A80; --s3-on:#F2C35B;
   --r:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -30,7 +30,7 @@ body{background:var(--paper);color:var(--ink);
 .serif{font-family:"Gowun Batang",serif}
 a{color:inherit}
 
-nav{position:sticky;top:0;z-index:60;background:rgba(19,28,49,.96);
+nav{position:sticky;top:0;z-index:60;background:rgba(18,52,38,.96);
   backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.1)}
 .nav-in{display:flex;align-items:center;gap:22px;height:56px}
 .brand{font-size:14px;font-weight:600;color:#fff;letter-spacing:-.01em;white-space:nowrap}
@@ -41,17 +41,38 @@ nav{position:sticky;top:0;z-index:60;background:rgba(19,28,49,.96);
   padding:4px 0;border-bottom:2px solid transparent;transition:.16s}
 .nav-links a:hover,.nav-links a:focus-visible{color:#fff;border-bottom-color:var(--s2-on)}
 
-header{background:var(--navy);color:#fff;padding:52px 0 46px}
-.eyebrow{font-size:13px;letter-spacing:.14em;color:rgba(255,255,255,.55);font-weight:500;margin-bottom:14px}
+header{position:relative;overflow:hidden;color:#fff;padding:56px 0 64px;
+  background:radial-gradient(900px 420px at 85% -10%,rgba(242,195,91,.22),transparent 60%),
+             radial-gradient(700px 380px at 0% 110%,rgba(194,59,59,.28),transparent 60%),
+             linear-gradient(165deg,#164231 0%,#123426 55%,#0D281D 100%)}
+header .wrap{position:relative;z-index:2}
+.snow,.snow:after{position:absolute;inset:-200px 0 0 0;z-index:1;pointer-events:none;
+  background-image:radial-gradient(2px 2px at 20px 30px,#fff 60%,transparent 61%),
+    radial-gradient(3px 3px at 90px 120px,rgba(255,255,255,.9) 60%,transparent 61%),
+    radial-gradient(2px 2px at 160px 60px,rgba(255,255,255,.8) 60%,transparent 61%),
+    radial-gradient(2.5px 2.5px at 230px 170px,#fff 60%,transparent 61%),
+    radial-gradient(1.6px 1.6px at 300px 20px,rgba(255,255,255,.85) 60%,transparent 61%);
+  background-size:320px 220px;animation:fall 14s linear infinite;opacity:.75}
+.snow:after{content:"";inset:0;background-size:420px 300px;animation-duration:22s;opacity:.55}
+@keyframes fall{from{background-position:0 0}to{background-position:60px 220px}}
+@media (prefers-reduced-motion:reduce){.snow,.snow:after{animation:none}}
+.garland{position:absolute;left:0;right:0;bottom:0;height:26px;z-index:2;
+  background:repeating-linear-gradient(90deg,transparent 0 22px,transparent 22px 44px);}
+.garland svg{display:block;width:100%;height:26px}
+.tree{position:absolute;right:max(4vw,calc((100vw - 980px)/2));bottom:34px;width:150px;z-index:2;opacity:.95}
+@media(max-width:720px){.tree{width:92px;bottom:30px;opacity:.55}}
+.eyebrow{font-size:13px;letter-spacing:.14em;color:var(--s3-on);font-weight:500;margin-bottom:14px}
 h1{font-size:clamp(28px,5vw,46px);line-height:1.28;font-weight:700;letter-spacing:-.02em}
 h1 .o{color:var(--s3-on)}
 .tagline{margin-top:18px;font-size:clamp(15px,2.3vw,18px);color:rgba(255,255,255,.74);max-width:42em}
 .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .pill{border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:6px 15px;
   font-size:13.5px;color:rgba(255,255,255,.9)}
-.pill.hot{background:var(--s3);border-color:var(--s3);color:#fff;font-weight:600}
+.pill.hot{background:var(--s2);border-color:var(--s2);color:#fff;font-weight:700;box-shadow:0 0 0 3px rgba(242,195,91,.35)}
 
 section{padding:52px 0}
+h2:before{content:"\2744";color:var(--s1);font-size:.72em;margin-right:10px;vertical-align:3px}
+.callout{background:var(--s2-lt)!important;border-color:#EFC1BC!important;color:var(--s2-dk)!important}
 section+section{border-top:1px solid var(--line)}
 h2{font-size:clamp(21px,3.2vw,27px);font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
 .sub{color:var(--muted);font-size:15px;margin-bottom:26px}
@@ -102,7 +123,7 @@ td.sub2{color:var(--muted);font-size:14px;text-align:left;padding-left:18px;line
 .callout{background:var(--s3-lt);border:1px solid #EBC9A6;border-radius:var(--r);
   padding:18px 22px;font-size:15.5px;color:var(--s3-dk);font-weight:600;margin-bottom:22px}
 
-footer{background:var(--navy);color:rgba(255,255,255,.66);padding:34px 0;font-size:14.5px}
+footer{background:#0D281D;color:rgba(255,255,255,.66);padding:34px 0;font-size:14.5px}
 footer b{color:#fff;font-weight:600}
 footer a{color:var(--s2-on);text-decoration:none}
 @media(min-width:720px){
@@ -125,11 +146,25 @@ footer a{color:var(--s2-on);text-decoration:none}
 </div></nav>
 
 <header>
+  <div class="snow" aria-hidden="true"></div>
+  <svg class="tree" viewBox="0 0 120 150" aria-hidden="true">
+    <polygon points="60,6 64,16 75,16 66,22 69,32 60,26 51,32 54,22 45,16 56,16" fill="#F2C35B"/>
+    <polygon points="60,26 92,72 76,72 104,110 82,110 112,144 8,144 38,110 16,110 44,72 28,72" fill="#2F8A57"/>
+    <polygon points="60,26 92,72 76,72 104,110 82,110 112,144 60,144" fill="#256F46"/>
+    <path d="M34 90 Q60 100 88 84 M24 126 Q60 138 98 120" stroke="#F2C35B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <circle cx="50" cy="60" r="4.5" fill="#E2554D"/><circle cx="72" cy="78" r="4.5" fill="#F2C35B"/>
+    <circle cx="44" cy="100" r="5" fill="#F2C35B"/><circle cx="78" cy="104" r="5" fill="#E2554D"/>
+    <circle cx="60" cy="88" r="4" fill="#fff"/><circle cx="36" cy="132" r="5" fill="#E2554D"/>
+    <circle cx="86" cy="134" r="5" fill="#fff"/><circle cx="62" cy="124" r="4.5" fill="#F2C35B"/>
+  </svg>
+  <div class="garland" aria-hidden="true"><svg viewBox="0 0 1000 26" preserveAspectRatio="none">
+    <path d="M0 4 Q50 22 100 4 T200 4 T300 4 T400 4 T500 4 T600 4 T700 4 T800 4 T900 4 T1000 4" stroke="#2F8A57" stroke-width="3" fill="none"/>
+    <g><circle cx="50" cy="15" r="5" fill="#E2554D"/><circle cx="150" cy="15" r="5" fill="#F2C35B"/><circle cx="250" cy="15" r="5" fill="#FFFFFF"/><circle cx="350" cy="15" r="5" fill="#E2554D"/><circle cx="450" cy="15" r="5" fill="#F2C35B"/><circle cx="550" cy="15" r="5" fill="#E2554D"/><circle cx="650" cy="15" r="5" fill="#F2C35B"/><circle cx="750" cy="15" r="5" fill="#FFFFFF"/><circle cx="850" cy="15" r="5" fill="#E2554D"/><circle cx="950" cy="15" r="5" fill="#F2C35B"/></g></svg></div>
   <div class="wrap">
-    <div class="eyebrow">서·논술형 평가 핵심교원 기본과정</div>
+    <div class="eyebrow">MERRY CHRISTMAS · 서·논술형 평가 핵심교원 기본과정</div>
     <h1>12월 <span class="o">서·논술형 평가</span><br>역량 강화 특별 강좌</h1>
     <p class="tagline">1·2·3단계를 한 주에 모두 엽니다. <b style="color:#fff;font-weight:700">처음 참여하시는 선생님도 신청하실 수 있습니다.</b>
-      세 단계를 모두 들으시면 기본과정(8시간) 이수가 그 주에 완료됩니다. 올해 마지막 강좌입니다.</p>
+      세 단계를 모두 들으시면 기본과정(8시간) 이수가 그 주에 완료됩니다. 올해 마지막 강좌, 한 해의 배움을 선물처럼 마무리해 보세요.</p>
     <div class="meta-row">
       <span class="pill hot">신청 ~ 12. 4.(금) 18:00</span>
       <span class="pill">1단계 12. 7.(월)</span>
