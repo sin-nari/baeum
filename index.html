@@ -230,6 +230,13 @@ h2{font-size:clamp(23px,3.4vw,30px);font-weight:700;letter-spacing:-.02em}
 .decbt.soon:hover{transform:none;box-shadow:none}
 .decnote{font-size:14px;color:var(--muted);line-height:1.75;margin:13px 0 0}
 .decnote a{color:var(--s2-dk);font-weight:600}
+.decother{display:block;margin-top:22px;padding:16px 20px;border:1.5px dashed #2E7D5B;border-radius:14px;
+  background:#F3FAF6;text-decoration:none;color:var(--ink,#222)}
+.decother .t{display:block;font-weight:700;font-size:16px;color:#1F6B4A}
+.decother .d{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
+.decother .b{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:#fff;background:#2E7D5B;
+  padding:7px 14px;border-radius:999px}
+.decother:hover .b{background:#246548}
 @media(max-width:640px){
   .dechead,.decbody{padding-left:18px;padding-right:18px}
   .decstep{flex-direction:column;gap:9px}
@@ -924,11 +931,16 @@ footer strong{color:#fff;font-weight:600;display:block;margin-bottom:6px;font-si
 
         <a class="decbt" id="decbt" href="https://docs.google.com/forms/d/1dvtJTZPgdMU-hUGLMuWgcOTh5tX8xmnBeeSEpyo6SP0/viewform" target="_blank" rel="noopener">1 · 2 · 3단계 통합 신청하기
           <span class="sm">신청 마감 12. 4.(금) 18:00 · 처음 신청하시는 선생님도 환영합니다</span></a>
-        <p class="decnote">※ <b>1·2·3단계 통합 과정</b>입니다. 신청서에서 <b>세 단계를 모두 선택</b>하고, 3단계 분반을 함께 골라 주세요.<br>
+        <p class="decnote">※ <b>1·2·3단계 통합 과정</b>입니다.<br>
           ※ 세 단계를 모두 이수하셔야 서·논술형 평가 핵심교원 기본과정(8시간)이 완료됩니다.<br>
           ※ 3단계(12. 10.)는 샌드위치를 인원에 맞춰 준비하오니 <b>12. 4.(금) 18:00까지</b> 꼭 신청해 주세요.<br>
-          ※ 신청 항목: 나이스 개인번호, 학교급, 학교명, 교과군, 직위, 성명, 생년월일, 휴대전화번호<br>
-          ※ 이미 「배움:성장」 서·논술형 평가 연수를 들으신 선생님은 <a href="dec.html">12월 특별 강좌 안내</a>에서 남은 단계만 확인해 신청해 주세요.</p>
+          ※ 신청 항목: 나이스 개인번호, 학교급, 학교명, 교과군, 직위, 성명, 생년월일, 휴대전화번호</p>
+
+        <a class="decother" href="dec.html">
+          <span class="t">이미 1단계 이상 이수하신 선생님은 따로 신청해 주세요</span>
+          <span class="d">「배움:성장」 서·논술형 평가 연수를 들으신 선생님은 남은 단계만 신청하시면 됩니다</span>
+          <span class="b">12월 특별 강좌 안내 (1단계 이상 이수자 대상) &rsaquo;</span>
+        </a>
       </div>
     </div>
   </div>
