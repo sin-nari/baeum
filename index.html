@@ -1406,12 +1406,14 @@ document.querySelectorAll("[data-link]").forEach(function(a){
              share1:["var(--s3)","var(--s3-dk)"],
              share2:["var(--s3)","var(--s3-dk)"],
              cafe:["var(--s3)","var(--s3-dk)"],
-             dec:["#B2302F","#8E1D1D"] };
+             dec:["#B2302F","#8E1D1D"],
+             essaydec:["#B2302F","#8E1D1D"] };
 
   /* 신청 서버(웹 앱) 밖에서 받는 과정 — '신청 중인 과정'에 함께 보입니다.
      until 이 지나면 목록에서 빠집니다(신청 폼 자체는 닫지 않습니다). */
   var 외부과정 = [
-    {id:"dec", 상태:"접수중", until:"2026-12-07T10:00:00+09:00",
+    {id:"dec", 대체:"essaydec", 상태:"접수중",   /* 웹 앱에 essaydec 이 생기면 이 카드 대신 웹 앱 카드가 나옵니다 */
+     until:"2026-12-07T10:00:00+09:00",
      일시:"2026. 12. 7.(월) ~ 12. 10.(목)",
      구분:"12월 특별 강좌 · 서·논술형 평가 핵심교원 기본과정",
      연수명:"서·논술형 평가 역량 강화 1·2·3단계 통합 과정",
@@ -1472,6 +1474,7 @@ document.querySelectorAll("[data-link]").forEach(function(a){
       열린것.push(all[id]);
     }
     외부과정.forEach(function(e){
+      if (e.대체 && all[e.대체]) return;
       if (!e.until || Date.now() <= new Date(e.until).getTime()) 열린것.push(e);
     });
 
@@ -1608,6 +1611,11 @@ document.querySelectorAll("[data-link]").forEach(function(a){
   window.__all = function(all){
     if (!all) return;
     if (all.keynote) 기조강연카드(all.keynote);
+    /* 12월 통합 과정이 웹 앱에 올라오면 통합 신청 버튼도 웹 앱 신청 화면으로 바꿉니다 */
+    if (all.essaydec) {
+      var db = document.getElementById("decbt");
+      if (db) db.setAttribute("href", url + "#essaydec");
+    }
     목록(all);
   };
   var sc = document.createElement("script");
